@@ -27,4 +27,4 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# Heartfelt draft, funereal timing, midnight getaway.
+# Heartfelt draft, funereal timing, and a midnight getaway.
