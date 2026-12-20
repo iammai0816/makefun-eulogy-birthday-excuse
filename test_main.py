@@ -1,3 +1,5 @@
+"""Gate checks for the birthday-excuse entry."""
+
 import os
 import tempfile
 import unittest
@@ -6,20 +8,21 @@ from pathlib import Path
 import main
 
 
-class GateTest(unittest.TestCase):
-    def test_entry_passes_gate(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp) / "entry.txt"
-            os.environ["ENTRY_OUTPUT"] = str(out)
+class EntryGateTests(unittest.TestCase):
+    def test_written_line_matches_entry_and_fits(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "entry.txt"
+            os.environ["ENTRY_OUTPUT"] = str(target)
             try:
                 main.main()
             finally:
-                del os.environ["ENTRY_OUTPUT"]
-            text = out.read_text(encoding="utf-8")
-        self.assertEqual(text, main.ENTRY)
-        self.assertTrue(1 <= len(text) <= 200)
-        self.assertTrue(text.strip())
-        self.assertNotIn("\n", text)
+                os.environ.pop("ENTRY_OUTPUT", None)
+            written = target.read_text(encoding="utf-8")
+        self.assertEqual(written, main.ENTRY)
+        self.assertGreaterEqual(len(written), 1)
+        self.assertLessEqual(len(written), 200)
+        self.assertTrue(written.strip())
+        self.assertNotIn("\n", written)
 
 
 if __name__ == "__main__":

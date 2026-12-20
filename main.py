@@ -1,8 +1,9 @@
-"""One line: the funniest excuse for forgetting a birthday.
+"""Birthday excuse, delivered as a single line of text.
 
-Writes the excuse to /output/entry.txt (override with ENTRY_OUTPUT for
-local runs). The excuse: a last-minute heartfelt draft got deleted for
-reading like a eulogy, and midnight took the joke with it.
+The program writes its excuse to /output/entry.txt. Set the
+ENTRY_OUTPUT environment variable to redirect it for local runs.
+Premise: a heartfelt message drafted at 11:58 was deleted for
+sounding funereal, and midnight carried the joke away with it.
 """
 
 import os
@@ -18,12 +19,12 @@ ENTRY = (
 
 
 def main() -> None:
-    out = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY, encoding="utf-8")
+    destination = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
     main()
 
-# The draft was heartfelt. The timing was a eulogy.
+# Heartfelt draft, funereal timing, midnight getaway.
